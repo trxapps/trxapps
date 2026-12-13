@@ -205,14 +205,23 @@ function safeWriteStorage(key, value) {
   }
 }
 
-function formatMYR(amount) {
+function renderPriceBadge(amount, sizeClass = 'text-[15px] font-bold') {
   const num = Math.round(Number(amount) || 0);
-  return `RM${num}`;
+  const formattedNum = num.toLocaleString('en-US');
+  return (
+    <span className={`inline-flex items-baseline gap-0.5 ${sizeClass}`}>
+      <span className="text-[0.72em] font-semibold opacity-80">RM</span>
+      <span>{formattedNum}</span>
+    </span>
+  );
+}
+
+function formatMYR(amount) {
+  return renderPriceBadge(amount, 'text-[15px] font-bold');
 }
 
 function formatCompactMYR(amount) {
-  const num = Math.round(Number(amount) || 0);
-  return `RM${num}`;
+  return renderPriceBadge(amount, 'text-[15px] font-bold');
 }
 
 // ============================================================================
@@ -761,6 +770,7 @@ export default function App() {
                   </span>
                 </div>
               </div>
+              {/* //wadahgambar */}
               <div className="w-24 h-24 aspect-square rounded-2xl bg-white/10 backdrop-blur-md p-2 flex items-center justify-center shrink-0 border border-white/15">
                 <img
                   src={heroProduct.Variants[0]?.image_link}
@@ -823,6 +833,7 @@ export default function App() {
                     }
                     className="min-w-[235px] bg-white rounded-[22px] p-3 shadow-[0_2px_8px_rgba(0,0,0,0.03)] border border-black/[0.04] flex items-center gap-3 active:scale-[0.98] transition-transform cursor-pointer shrink-0"
                   >
+                    {/* //wadahgambar */}
                     <div className="w-16 h-16 aspect-square rounded-2xl overflow-hidden bg-[#F2F2F7] shrink-0">
                       <img
                         src={v?.image_link}
@@ -888,6 +899,7 @@ export default function App() {
                   className="bg-white rounded-[22px] p-3 shadow-[0_2px_8px_rgba(0,0,0,0.03)] border border-black/[0.04] flex flex-col justify-between active:scale-[0.98] transition-transform cursor-pointer"
                 >
                   <div>
+                    {/* //wadahgambar */}
                     <div className="relative w-full aspect-square rounded-2xl bg-[#F2F2F7] mb-2.5 overflow-hidden">
                       <img
                         src={v?.image_link}
@@ -927,17 +939,15 @@ export default function App() {
                     </h4>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 mt-1">
-                    <div>
-                      <span className="text-[15px] font-bold text-[#1C1C1E]">
-                        {formatCompactMYR(price)}
+                  <div className="flex items-baseline gap-1.5 pt-3 mt-1">
+                    <span className="text-[15px] font-bold text-[#1C1C1E]">
+                      {formatCompactMYR(price)}
+                    </span>
+                    {v?.sale_price && v.sale_price < v.price && (
+                      <span className="text-[12px] text-[#8E8E93] line-through">
+                        {formatCompactMYR(v.price)}
                       </span>
-                      {v?.sale_price && v.sale_price < v.price && (
-                        <span className="block text-[11px] text-[#8E8E93] line-through leading-none">
-                          {formatCompactMYR(v.price)}
-                        </span>
-                      )}
-                    </div>
+                    )}
                   </div>
                 </div>
               );
@@ -1072,6 +1082,7 @@ export default function App() {
                   className="bg-white rounded-[22px] p-3 shadow-[0_2px_8px_rgba(0,0,0,0.03)] border border-black/[0.04] flex flex-col justify-between active:scale-[0.98] transition-transform cursor-pointer"
                 >
                   <div>
+                    {/* //wadahgambar */}
                     <div className="relative w-full aspect-square rounded-2xl bg-[#F2F2F7] mb-2.5 overflow-hidden">
                       <img
                         src={v?.image_link}
@@ -1111,17 +1122,15 @@ export default function App() {
                     </h4>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 mt-1">
-                    <div>
-                      <span className="text-[15px] font-bold text-[#1C1C1E]">
-                        {formatCompactMYR(v?.sale_price ?? v?.price)}
+                  <div className="flex items-baseline gap-1.5 pt-3 mt-1">
+                    <span className="text-[15px] font-bold text-[#1C1C1E]">
+                      {formatCompactMYR(v?.sale_price ?? v?.price)}
+                    </span>
+                    {v?.sale_price && v.sale_price < v.price && (
+                      <span className="text-[12px] text-[#8E8E93] line-through">
+                        {formatCompactMYR(v.price)}
                       </span>
-                      {v?.sale_price && (
-                        <span className="block text-[11px] text-[#8E8E93] line-through leading-none">
-                          {formatCompactMYR(v.price)}
-                        </span>
-                      )}
-                    </div>
+                    )}
                   </div>
                 </div>
               );
@@ -1309,49 +1318,48 @@ export default function App() {
     return (
       <div className="pb-8 space-y-5">
         {/* Product Image Gallery */}
-        <div className="px-4 pt-3">
-          <div className="relative w-full aspect-square rounded-[28px] bg-white overflow-hidden shadow-xs border border-black/[0.04] flex items-center justify-center">
-            <img
-              src={activeImage}
-              alt={info.title}
-              onError={(e) => handleImageFallback(e, info.title)}
-              className="w-full h-full aspect-square object-cover"
-            />
+        {/* //wadahgambar */}
+        <div className="relative w-full aspect-square bg-white overflow-hidden border-b border-black/[0.04] flex items-center justify-center">
+          <img
+            src={activeImage}
+            alt={info.title}
+            onError={(e) => handleImageFallback(e, info.title)}
+            className="w-full h-full aspect-square object-cover"
+          />
 
-            <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5">
+          <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5">
+            <span
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold backdrop-blur-md ${
+                isAvailable
+                  ? 'bg-black/65 text-white'
+                  : 'bg-[#FF3B30] text-white'
+              }`}
+            >
               <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold backdrop-blur-md ${
-                  isAvailable
-                    ? 'bg-black/65 text-white'
-                    : 'bg-[#FF3B30] text-white'
+                className={`w-2 h-2 rounded-full ${
+                  isAvailable ? 'bg-[#34C759]' : 'bg-white'
                 }`}
-              >
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    isAvailable ? 'bg-[#34C759]' : 'bg-white'
+              />
+              {status.availability} ({status.quantity_to_sell_on_facebook})
+            </span>
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/85 backdrop-blur-md text-[#1C1C1E] uppercase">
+              {status.condition}
+            </span>
+          </div>
+
+          {galleryImages.length > 1 && (
+            <div className="absolute bottom-3 flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full">
+              {galleryImages.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setSelectedImageIdx(i)}
+                  className={`h-2 rounded-full transition-all ${
+                    selectedImageIdx === i ? 'w-5 bg-white' : 'w-2 bg-white/50'
                   }`}
                 />
-                {status.availability} ({status.quantity_to_sell_on_facebook})
-              </span>
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/85 backdrop-blur-md text-[#1C1C1E] uppercase">
-                {status.condition}
-              </span>
+              ))}
             </div>
-
-            {galleryImages.length > 1 && (
-              <div className="absolute bottom-3 flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full">
-                {galleryImages.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setSelectedImageIdx(i)}
-                    className={`h-2 rounded-full transition-all ${
-                      selectedImageIdx === i ? 'w-5 bg-white' : 'w-2 bg-white/50'
-                    }`}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+          )}
         </div>
 
         {/* Title, Brand & Price */}
@@ -1370,9 +1378,10 @@ export default function App() {
           </h1>
 
           <div className="flex items-baseline gap-2.5 pt-0.5">
-            <span className="text-[26px] font-extrabold text-[#1C1C1E]">
-              {formatCompactMYR(currentVariant.sale_price ?? currentVariant.price)}
-            </span>
+            {renderPriceBadge(
+              currentVariant.sale_price ?? currentVariant.price,
+              'text-[26px] font-extrabold text-[#1C1C1E]'
+            )}
             {currentVariant.sale_price && (
               <>
                 <span className="text-[16px] text-[#8E8E93] line-through">
@@ -1430,6 +1439,7 @@ export default function App() {
                         : 'bg-[#F2F2F7] border-transparent'
                     }`}
                   >
+                    {/* //wadahgambar */}
                     <div className="relative w-12 h-12 aspect-square rounded-xl overflow-hidden bg-white border border-black/[0.06] shrink-0">
                       <img
                         src={v.image_link}
@@ -1547,6 +1557,7 @@ export default function App() {
         <div className="bg-white rounded-[22px] overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-black/[0.04] divide-y divide-[#E5E5EA]/70">
           {cart.map((item) => (
             <div key={item.key} className="p-3.5 flex items-center gap-3">
+              {/* //wadahgambar */}
               <div className="w-16 h-16 aspect-square rounded-2xl overflow-hidden bg-[#F2F2F7] shrink-0">
                 <img
                   src={item.image}
@@ -1611,9 +1622,10 @@ export default function App() {
             <span className="text-[15px] font-bold text-[#1C1C1E]">
               Estimated Total
             </span>
-            <span className="text-[20px] font-extrabold text-[#1C1C1E]">
-              {formatMYR(cartSubtotal + shippingFee)}
-            </span>
+            {renderPriceBadge(
+              cartSubtotal + shippingFee,
+              'text-[20px] font-extrabold text-[#1C1C1E]'
+            )}
           </div>
         </div>
       </div>
@@ -1768,9 +1780,10 @@ export default function App() {
             <span className="text-[16px] font-bold text-[#1C1C1E]">
               Total Due
             </span>
-            <span className="text-[20px] font-extrabold text-[#1C1C1E]">
-              {formatMYR(cartTotal)}
-            </span>
+            {renderPriceBadge(
+              cartTotal,
+              'text-[20px] font-extrabold text-[#1C1C1E]'
+            )}
           </div>
         </div>
 
@@ -1862,6 +1875,7 @@ export default function App() {
           <div className="bg-white rounded-[22px] overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.03)] border border-black/[0.04] divide-y divide-[#E5E5EA]/70">
             {selectedOrder.items.map((item, idx) => (
               <div key={idx} className="p-3.5 flex items-center gap-3">
+                {/* //wadahgambar */}
                 <div className="w-14 h-14 aspect-square rounded-2xl overflow-hidden bg-[#F2F2F7] shrink-0">
                   <img
                     src={item.image}
@@ -1910,9 +1924,10 @@ export default function App() {
             <span className="text-[15px] font-bold text-[#1C1C1E]">
               Total Paid
             </span>
-            <span className="text-[18px] font-extrabold text-[#1C1C1E]">
-              {formatMYR(selectedOrder.total)}
-            </span>
+            {renderPriceBadge(
+              selectedOrder.total,
+              'text-[18px] font-extrabold text-[#1C1C1E]'
+            )}
           </div>
         </div>
       </div>
@@ -2419,7 +2434,7 @@ export default function App() {
           {shellMode === 'app' && (
             <>
               {/* Header: Logo, Notification, Cart */}
-              <header className="shrink-0 z-30 bg-[#F2F2F7]/88 backdrop-blur-xl border-b border-black/[0.06] px-4 py-3 flex items-center justify-between">
+              <header className="h-[64px] shrink-0 z-30 bg-[#F2F2F7]/88 backdrop-blur-xl border-b border-black/[0.06] px-4 flex items-center justify-between">
                 {/* Logo */}
                 <button
                   onClick={() => setIsPopoverOpen(!isPopoverOpen)}
@@ -2485,8 +2500,8 @@ export default function App() {
               </main>
 
               {/* BottomNav: Home, Shop, Profile */}
-              <nav className="shrink-0 bg-white/90 backdrop-blur-xl border-t border-black/[0.08] px-6 pt-2 pb-4 z-30">
-                <div className="flex items-center justify-around">
+              <nav className="h-[72px] shrink-0 bg-white/90 backdrop-blur-xl border-t border-black/[0.08] px-6 flex items-center justify-center z-30">
+                <div className="w-full flex items-center justify-around">
                   {[
                     { id: 'home', label: 'Home', icon: Home },
                     { id: 'shop', label: 'Shop', icon: Search },
@@ -2528,7 +2543,7 @@ export default function App() {
           {shellMode === 'standalone' && (
             <>
               {/* Header: Back & Cart */}
-              <header className="shrink-0 z-30 bg-[#F2F2F7]/88 backdrop-blur-xl border-b border-black/[0.06] px-3 py-2.5 flex items-center justify-between">
+              <header className="h-[64px] shrink-0 z-30 bg-[#F2F2F7]/88 backdrop-blur-xl border-b border-black/[0.06] px-3 flex items-center justify-between">
                 <button
                   onClick={handleBack}
                   className="flex items-center gap-0.5 text-[#007AFF] text-[16px] font-medium py-1 pr-2 active:opacity-60"
@@ -2572,7 +2587,7 @@ export default function App() {
 
               {/* BottomAction */}
               {!(standalonePage === 'cart' && cart.length === 0) && (
-                <footer className="shrink-0 bg-white/90 backdrop-blur-xl border-t border-black/[0.08] px-4 pt-3 pb-5 z-30">
+                <footer className="h-[72px] shrink-0 bg-white/90 backdrop-blur-xl border-t border-black/[0.08] px-4 flex items-center z-30">
                   {standalonePage === 'productDetail' && selectedProduct && (
                     <button
                       onClick={() =>
@@ -2586,7 +2601,7 @@ export default function App() {
                         selectedProduct.Product_Status.availability?.toLowerCase() !==
                         'in stock'
                       }
-                      className="w-full py-3.5 px-6 rounded-full bg-[#007AFF] text-white text-[16px] font-bold flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(0,122,255,0.32)] active:scale-[0.98] transition-transform disabled:bg-[#E5E5EA] disabled:text-[#8E8E93] disabled:shadow-none"
+                      className="w-full h-[46px] px-6 rounded-full bg-[#007AFF] text-white text-[16px] font-bold flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(0,122,255,0.32)] active:scale-[0.98] transition-transform disabled:bg-[#E5E5EA] disabled:text-[#8E8E93] disabled:shadow-none"
                     >
                       <ShoppingBag className="w-4 h-4 stroke-[2.3]" />
                       <span>
@@ -2608,7 +2623,7 @@ export default function App() {
                   {standalonePage === 'cart' && cart.length > 0 && (
                     <button
                       onClick={openCheckoutPage}
-                      className="w-full py-3.5 px-6 rounded-full bg-[#007AFF] text-white text-[16px] font-bold flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(0,122,255,0.32)] active:scale-[0.98] transition-transform"
+                      className="w-full h-[46px] px-6 rounded-full bg-[#007AFF] text-white text-[16px] font-bold flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(0,122,255,0.32)] active:scale-[0.98] transition-transform"
                     >
                       <span>
                         Proceed to Checkout • {formatMYR(cartSubtotal)}
@@ -2620,14 +2635,17 @@ export default function App() {
                     <button
                       onClick={handlePlaceOrder}
                       disabled={cart.length === 0}
-                      className="w-full py-3.5 px-6 rounded-full bg-[#1C1C1E] text-white text-[16px] font-bold flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(0,0,0,0.2)] active:scale-[0.98] transition-transform disabled:opacity-50"
+                      className="w-full h-[46px] px-6 rounded-full bg-[#1C1C1E] text-white text-[16px] font-bold flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(0,0,0,0.2)] active:scale-[0.98] transition-transform disabled:opacity-50"
                     >
-                      <span>Pay Now • {formatMYR(cartTotal)}</span>
+                      <span className="inline-flex items-baseline gap-1">
+                        <span>Pay Now •</span>
+                        {renderPriceBadge(cartTotal, 'text-[16px] font-bold')}
+                      </span>
                     </button>
                   )}
 
                   {standalonePage === 'orderDetail' && selectedOrder && (
-                    <div className="flex items-center gap-2.5">
+                    <div className="w-full flex items-center gap-2.5">
                       <button
                         onClick={() =>
                           setActiveModal({
@@ -2637,14 +2655,14 @@ export default function App() {
                               'Our support team is ready to assist you with shipment tracking or returns for this order.'
                           })
                         }
-                        className="flex-1 py-3.5 px-4 rounded-full bg-[#E5E5EA] text-[#1C1C1E] text-[15px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98]"
+                        className="flex-1 h-[46px] px-4 rounded-full bg-[#E5E5EA] text-[#1C1C1E] text-[15px] font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98]"
                       >
                         <HelpCircle className="w-4 h-4" />
                         <span>Support</span>
                       </button>
                       <button
                         onClick={() => handleReorder(selectedOrder)}
-                        className="flex-[1.5] py-3.5 px-5 rounded-full bg-[#007AFF] text-white text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-[0_4px_14px_rgba(0,122,255,0.3)] active:scale-[0.98]"
+                        className="flex-[1.5] h-[46px] px-5 rounded-full bg-[#007AFF] text-white text-[15px] font-bold flex items-center justify-center gap-1.5 shadow-[0_4px_14px_rgba(0,122,255,0.3)] active:scale-[0.98]"
                       >
                         <RotateCcw className="w-4 h-4 stroke-[2.3]" />
                         <span>Reorder</span>
